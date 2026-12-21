@@ -16,8 +16,9 @@ function App() {
         email: "",
         description: ""
     })
-    let navigate = (url) =>{
-        window.open(url,"_blank");
+    let [loader, setLoader] = React.useState(false);
+    let navigate = (url) => {
+        window.open(url, "_blank");
     }
     function handleChange(e) {
         setFormData({ ...formData, [e.target.name]: e.target.value }); // The Bracket Is For when We Update The Values
@@ -26,6 +27,7 @@ function App() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
+            setLoader(true);
             let response = await fetch("http://localhost:3000/contact", {
                 method: "POST",
                 headers: {
@@ -38,6 +40,10 @@ function App() {
         }
         catch (err) {
             return alert("Something Went Wrong!");
+        }
+        finally {
+            setLoader(false);
+            return;
         }
     }
     // -----------------------------------------------------------------------------------------------------
@@ -184,7 +190,13 @@ function App() {
                         <input type="email" onChange={handleChange} name="email" id="email" placeholder="Ex :- abc@gmail.com" required /><br />
                         <label htmlFor="description">Description : </label>
                         <textarea rows="6" onChange={handleChange} name="description" cols="30" placeholder="Enter Message Here"></textarea><br />
-                        <button>Send Mail</button>
+                        <button type="submit" disabled={loader}>
+                            {loader ? (
+                                <>
+                                    <span className="spinner"></span> <span> Sending Mail...</span>
+                                </>
+                            ) : "Send Mail"}
+                        </button>
                     </fieldset>
                 </form>
             </div>
