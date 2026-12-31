@@ -1,13 +1,39 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio-project</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/App.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>portfolio-project</title>
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="#Home" class="logo">Portfolio<span>.</span></a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false"
+      aria-controls="navbar">
+
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="navbar" id="navbar">
+      <a href="#Home" class="active">Home</a>
+      <a href="#About">About</a>
+      <a href="#Skills">Skills</a>
+      <a href="#Education">Education</a>
+      <a href="#Projects">Projects</a>
+      <a href="#Contact">Contact</a>
+    </nav>
+  </header>
+
+  <div id="root"></div>
+  <script type="module" src="/src/App.jsx">
+  </script>
+</body>
+
 </html>

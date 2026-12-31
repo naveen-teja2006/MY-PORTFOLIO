@@ -38,7 +38,10 @@ function App() {
                 },
                 body: JSON.stringify(formData)
             });
+            const responseText = await response.text();
 
+            console.log("Status:", response.status);
+            console.log("Backend response:", responseText);
             const data = await response.json();
 
             if (!response.ok) {
