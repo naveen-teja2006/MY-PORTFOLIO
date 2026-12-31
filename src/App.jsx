@@ -24,28 +24,43 @@ function App() {
         setFormData({ ...formData, [e.target.name]: e.target.value }); // The Bracket Is For when We Update The Values
         // Then Javascript Updates It Dynamically Without Brackets It Creates A Property Not Value Inside It
     }
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+
         try {
             setLoader(true);
-            let response = await fetch("http://localhost:3000/contact", {
+
+            const response = await fetch("/api/email", {
                 method: "POST",
                 headers: {
-                    "content-Type": "application/json"
+                    "Content-Type": "application/json"
                 },
                 body: JSON.stringify(formData)
-            })
+            });
+
             const data = await response.json();
-            return alert(data.message);
-        }
-        catch (err) {
-            return alert("Something Went Wrong!");
-        }
-        finally {
+
+            if (!response.ok) {
+                throw new Error(data.message || "Failed to send email");
+            }
+
+            alert(data.message);
+
+            setFormData({
+                name: "",
+                email: "",
+                description: ""
+            });
+
+        } catch (error) {
+            console.error("Contact Form Error:", error);
+            alert(error.message || "Something went wrong!");
+        } finally {
             setLoader(false);
-            return;
         }
-    }
+    };
+
     // -----------------------------------------------------------------------------------------------------
     // Skills 
     let skills = ["DSA", "HTML", "CSS", "JAVASCRIPT", "REACT", "NODE.JS", "EXPRESS.JS", "SQL",
@@ -185,11 +200,34 @@ function App() {
                 <form id="contact-form" onSubmit={handleSubmit}>
                     <fieldset>
                         <label htmlFor="name">Name : </label>
-                        <input type="text" onChange={handleChange} name="name" id="name" placeholder="Enter Your Name " required /><br />
+                        <input
+                            type="text"
+                            name="name"
+                            id="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            placeholder="Enter Your Name"
+                            required
+                        />
                         <label htmlFor="email">Email : </label>
-                        <input type="email" onChange={handleChange} name="email" id="email" placeholder="Ex :- abc@gmail.com" required /><br />
+                        <input
+                            type="email"
+                            name="email"
+                            id="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            placeholder="Ex: abc@gmail.com"
+                            required
+                        />
                         <label htmlFor="description">Description : </label>
-                        <textarea rows="6" onChange={handleChange} name="description" cols="30" placeholder="Enter Message Here"></textarea><br />
+                        <textarea
+                            rows="6"
+                            name="description"
+                            value={formData.description}
+                            onChange={handleChange}
+                            placeholder="Enter Message Here"
+                            required
+                        />
                         <button type="submit" disabled={loader}>
                             {loader ? (
                                 <>
