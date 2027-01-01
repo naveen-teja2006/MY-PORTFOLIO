@@ -60,7 +60,7 @@ function App() {
             });
 
         } catch (error) {
-            console.error("Contact Form Error:", error);
+            console.error("Contact Form Error:", error.code);
 
             alert(error.message || "Something went wrong!");
 
