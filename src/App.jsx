@@ -21,9 +21,13 @@ function App() {
         window.open(url, "_blank");
     }
     function handleChange(e) {
-        setFormData({ ...formData, [e.target.name]: e.target.value }); // The Bracket Is For when We Update The Values
-        // Then Javascript Updates It Dynamically Without Brackets It Creates A Property Not Value Inside It
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+        // The Bracket Is For when We Update The Values
+        // Then Javascript Updates It Dynamically Without Brackets It 
+        // Creates A Property Not Value Inside It.
     }
+
+    // Handle Contact Form Submission
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -38,18 +42,17 @@ function App() {
                 },
                 body: JSON.stringify(formData)
             });
-            const responseText = await response.text();
 
-            console.log("Status:", response.status);
-            console.log("Backend response:", responseText);
+            // Read response safely
             const data = await response.json();
 
             if (!response.ok) {
                 throw new Error(data.message || "Failed to send email");
             }
 
-            alert(data.message);
+            alert(data.message || "Email sent successfully!");
 
+            // Reset form after successful submission
             setFormData({
                 name: "",
                 email: "",
@@ -58,11 +61,14 @@ function App() {
 
         } catch (error) {
             console.error("Contact Form Error:", error);
+
             alert(error.message || "Something went wrong!");
+
         } finally {
             setLoader(false);
         }
     };
+
 
     // -----------------------------------------------------------------------------------------------------
     // Skills 
@@ -85,7 +91,7 @@ function App() {
         }, 150);
         return () => clearInterval(id);
     }, []);
-    // ------------------------------------------------------------------------------------------------- //
+
     // Rendering On The UI
     return (
         <>
@@ -129,7 +135,7 @@ function App() {
                 </div>
             </div>
             {/* Education Section */}
-            <div id="education">
+            <div id="Education">
                 <h1 className="education-title">Education</h1>
                 <div className="timeline">
                     <div className="timeline-dot"></div>
@@ -241,6 +247,7 @@ function App() {
                     </fieldset>
                 </form>
             </div>
+            <br />
             {/* Footer Section */}
             <Footer />
         </>

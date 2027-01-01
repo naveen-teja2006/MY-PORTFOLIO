@@ -1,9 +1,6 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
 
-/* =========================================
-   1. GLOBAL VARIABLES
-========================================= */
+ /* 1. GLOBAL VARIABLES */
 
 :root {
     --primary: #4169ff;
@@ -29,9 +26,7 @@
     --radius: 18px;
 }
 
-/* =========================================
-   2. RESET & GLOBAL STYLING
-========================================= */
+/* 2. RESET & GLOBAL STYLING */
 
 * {
     margin: 0;
@@ -102,9 +97,7 @@ img {
     color: white;
 }
 
-/* =========================================
-   3. GENERAL SECTION STYLING
-========================================= */
+/* 3. GENERAL SECTION STYLING */
 
 section {
     width: 100%;
@@ -131,9 +124,7 @@ section h1::after {
     background: var(--gradient);
 }
 
-/* =========================================
-   4. SOCIAL ICONS
-========================================= */
+/* 4. SOCIAL ICONS */
 
 .social-Icon {
     display: inline-flex;
@@ -169,9 +160,7 @@ section h1::after {
     outline-offset: 4px;
 }
 
-/* =========================================
-   5. HOME / HERO SECTION
-========================================= */
+/* 5. HOME / HERO SECTION */
 
 #Home {
     min-height: 100vh;
@@ -293,9 +282,7 @@ section h1::after {
     line-height: 1.8;
 }
 
-/* =========================================
-   6. CALL TO ACTION BUTTON
-========================================= */
+/* 6. CALL TO ACTION BUTTON */
 
 .call-to-action-btn {
     margin-top: 32px;
@@ -338,9 +325,7 @@ section h1::after {
     outline-offset: 4px;
 }
 
-/* =========================================
-   7. ABOUT SECTION
-========================================= */
+/* 7. ABOUT SECTION */
 
 #About {
     background:
@@ -410,9 +395,7 @@ section h1::after {
     overflow-wrap: break-word;
 }
 
-/* =========================================
-   8. SKILLS SECTION
-========================================= */
+ /* 8. SKILLS SECTION */
 
 #Skills {
     text-align: center;
@@ -483,9 +466,7 @@ section h1::after {
     opacity: 0.2;
 }
 
-/* =========================================
-   9. EDUCATION TIMELINE
-========================================= */
+ /* 9. EDUCATION TIMELINE */
 
 .education-title {
     margin-bottom: 65px;
@@ -581,9 +562,7 @@ section h1::after {
     line-height: 1.8;
 }
 
-/* =========================================
-   10. PROJECTS SECTION
-========================================= */
+/* 10. PROJECTS SECTION */
 
 #Projects {
     background:
@@ -776,9 +755,7 @@ section h1::after {
     box-shadow: 0 5px 20px rgba(65, 105, 255, 0.35);
 }
 
-/* =========================================
-   11. CONTACT SECTION
-========================================= */
+/* 11. CONTACT SECTION */
 
 #Contact h1 {
     text-align: center;
@@ -904,9 +881,7 @@ textarea::placeholder {
     transform: none;
 }
 
-/* =========================================
-   12. LOADING SPINNER
-========================================= */
+/* 12. LOADING SPINNER */
 
 .spinner {
     display: inline-block;
@@ -930,9 +905,7 @@ textarea::placeholder {
     }
 }
 
-/* =========================================
-   13. TABLET RESPONSIVENESS
-========================================= */
+ /* 13. TABLET RESPONSIVENESS */
 
 @media (max-width: 1000px) {
 
@@ -973,9 +946,7 @@ textarea::placeholder {
     }
 }
 
-/* =========================================
-   14. MOBILE RESPONSIVENESS
-========================================= */
+/* 14. MOBILE RESPONSIVENESS */
 
 @media (max-width: 630px) {
 
@@ -1110,9 +1081,7 @@ textarea::placeholder {
     }
 }
 
-/* =========================================
-   15. SMALL MOBILE RESPONSIVENESS
-========================================= */
+/* 15. SMALL MOBILE RESPONSIVENESS */
 
 @media (max-width: 380px) {
 
@@ -1158,9 +1127,7 @@ textarea::placeholder {
     }
 }
 
-/* =========================================
-   16. LARGE DESKTOP
-========================================= */
+/* 16. LARGE DESKTOP */
 
 @media (min-width: 1500px) {
 
@@ -1175,9 +1142,7 @@ textarea::placeholder {
 }
 
 
-/* =================================
-   NAVBAR
-================================= */
+ /* NAVBAR */
 
 .header {
     position: fixed;
@@ -1244,21 +1209,16 @@ textarea::placeholder {
 
 .navbar a::after {
     content: "";
-
     position: absolute;
-
     left: 0;
     bottom: -8px;
-
     width: 0;
     height: 2px;
-
     background: linear-gradient(
         90deg,
         #4169ff,
         #00d4ff
     );
-
     transition: 0.3s ease;
 }
 
@@ -1272,29 +1232,19 @@ textarea::placeholder {
     width: 100%;
 }
 
-/* =================================
-   HAMBURGER BUTTON
-================================= */
-
+/* HAMBURGER BUTTON */
 .menu-toggle {
     display: none;
-
     width: 43px;
     height: 43px;
-
     border: 1px solid rgba(255,255,255,0.12);
     border-radius: 10px;
-
     background: rgba(255,255,255,0.06);
-
     cursor: pointer;
-
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     gap: 6px;
-
     transition: 0.3s ease;
 }
 
@@ -1304,14 +1254,10 @@ textarea::placeholder {
 
 .menu-toggle span {
     display: block;
-
     width: 21px;
     height: 2px;
-
     background: white;
-
     border-radius: 5px;
-
     transition: 0.3s ease;
 }
 
@@ -1330,9 +1276,7 @@ textarea::placeholder {
     transform: translateY(-8px) rotate(-45deg);
 }
 
-/* =================================
-   MOBILE NAVIGATION
-================================= */
+/* MOBILE NAVIGATION */
 
 @media (max-width: 768px) {
 
